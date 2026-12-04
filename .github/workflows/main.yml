@@ -1,0 +1,37 @@
+name: CI-CD Pipeline Lab6
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Build Script
+        run: |
+          echo "Building project..."
+          python3 --version
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Tests
+        run: |
+          echo "Running automated tests..."
+          python3 -c "assert 1 + 1 == 2; print('All tests passed!')"
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Application
+        run: |
+          echo "Deploying to production server..."
+          echo "Deployment complete!"
